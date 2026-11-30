@@ -30,6 +30,7 @@ The caveat is the main point: grades likely predict placement partly because rec
 | `run_sql.py` | Runs every query against SQLite, no setup needed |
 | `model.py` | AUC per signal, logistic regression, adverse impact ratio |
 | `docker-compose.yml` | Postgres and Apache Superset, local |
+| `start-dashboard.command` | macOS: double-click to start Postgres and Superset |
 | `SUPERSET_GUIDE.md` | Step-by-step dashboard build |
 
 ## Run it
