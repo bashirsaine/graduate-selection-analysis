@@ -1,0 +1,28 @@
+# Postgres (data) + Apache Superset (dashboards), local only.
+# Start:  docker compose up -d
+# Then follow SUPERSET_GUIDE.md for the one-time Superset setup.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: talent
+      POSTGRES_PASSWORD: talent
+      POSTGRES_DB: talent
+    volumes:
+      - ./data:/data:ro
+      - ./sql:/sql:ro
+      - ./sql/00_postgres_load.sql:/docker-entrypoint-initdb.d/00_load.sql:ro
+    ports:
+      - "5432:5432"
+
+  superset:
+    image: apache/superset:4.1.1
+    # The 4.1 image ships without the Postgres driver; install it on every start.
+    user: root
+    command: sh -c "pip install -q psycopg2-binary && /usr/bin/run-server.sh"
+    depends_on:
+      - db
+    environment:
+      SUPERSET_SECRET_KEY: change-this-to-any-long-random-string
+    ports:
+      - "8088:8088"
